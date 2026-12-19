@@ -177,6 +177,34 @@ p + p {
   text-decoration: underline;
 }
 
+.apk-download {
+  display: block;
+  margin-top: 12px;
+  padding: 12px 14px;
+  background-color: transparent;
+  border: 1px solid #d3d9de;
+  border-radius: 2px;
+  text-decoration: none;
+  color: #285473;
+}
+
+.apk-download:hover {
+  background-color: #e5ebf1;
+}
+
+.apk-download-title {
+  display: block;
+  font-weight: bold;
+  font-size: 13px;
+}
+
+.apk-download-sub {
+  display: block;
+  margin-top: 3px;
+  font-size: 12px;
+  color: #656565;
+}
+
 .footer {
   text-align: center;
   color: #656565;
