@@ -6,6 +6,66 @@
   <title>WNkontakt</title>
   <link rel="icon" type="image/png" href="logo.png">
   <link rel="stylesheet" href="style.css">
+  <style>
+    /* Мокапы телефонов со скриншотами */
+    .hero-inner {
+      display: flex;
+      align-items: center;
+      gap: 32px;
+    }
+    .hero-text { flex: 1; }
+
+    .phone {
+      width: 220px;
+      height: 450px;
+      border-radius: 30px;
+      background: #1a1a1a;
+      padding: 12px;
+      box-shadow: 0 14px 34px rgba(0,0,0,.28);
+      flex: 0 0 auto;
+      position: relative;
+    }
+    .phone::before {
+      content: '';
+      position: absolute;
+      top: 16px; left: 50%;
+      transform: translateX(-50%);
+      width: 70px; height: 6px;
+      border-radius: 3px;
+      background: #333;
+      z-index: 2;
+    }
+    .phone-screen {
+      width: 100%;
+      height: 100%;
+      border-radius: 22px;
+      overflow: hidden;
+      background: #000;
+    }
+    .phone-screen img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .profile-phone-wrap {
+      display: flex;
+      align-items: center;
+      gap: 32px;
+      margin-top: 12px;
+    }
+    .profile-phone-wrap .phone {
+      width: 200px;
+      height: 410px;
+    }
+
+    @media (max-width: 720px) {
+      .hero-inner { flex-direction: column; align-items: flex-start; }
+      .phone { margin: 0 auto; }
+      .profile-phone-wrap { flex-direction: column; align-items: flex-start; }
+    }
+  </style>
 </head>
 <body>
   <div class="topbar">
@@ -19,23 +79,47 @@
   <div class="page">
     <div class="box hero">
       <img src="logo.png" alt="Иконка WNkontakt" class="app-icon">
-      <div class="hero-text">
-        <h1>WNkontakt</h1>
-        <p class="subtitle">Простая и быстрая соцсеть без лишнего мусора. Работает на компьютерах, обычных смартфонах и старых версиях Android.</p>
-        <div class="actions">
-          <a href="https://wrisknuk.github.io/WN/" class="btn btn-primary">Открыть веб-версию</a>
-          <a href="https://tgai.link/wnkontakt_news" class="btn btn-secondary">Канал с обновлениями</a>
+      <div class="hero-inner">
+        <div class="hero-text">
+          <h1>WNkontakt</h1>
+          <p class="subtitle">Простая и быстрая соцсеть без лишнего мусора. Работает на компьютерах, обычных смартфонах и старых версиях Android.</p>
+          <div class="actions">
+            <a href="https://wrisknuk.github.io/WN/" class="btn btn-primary">Открыть веб-версию</a>
+            <a href="https://tgai.link/wnkontakt_news" class="btn btn-secondary">Канал с обновлениями</a>
+          </div>
+          <a href="https://github.com/wrisknuk/WNkontakt/releases/download/her/app-release.apk" class="apk-download">
+            <span class="apk-download-title">Скачать APK для Android</span>
+            <span class="apk-download-sub">Разработчик: WriskNuk Corporation · пакет: com.wrisknuk.wkontakte</span>
+          </a>
         </div>
-        <a href="https://github.com/wrisknuk/WNkontakt/releases/download/her/app-release.apk" class="apk-download">
-          <span class="apk-download-title">Скачать APK для Android</span>
-          <span class="apk-download-sub">Разработчик: WriskNuk Corporation · пакет: com.wrisknuk.wkontakte</span>
-        </a>
+
+        <!-- Телефон с реальным скриншотом чата -->
+        <div class="phone" aria-label="WNkontakt в телефоне">
+          <div class="phone-screen">
+            <img src="screen-chat.png" alt="Экран чата WNkontakt">
+          </div>
+        </div>
       </div>
     </div>
 
     <div class="box">
       <h2>О проекте</h2>
       <p>WNkontakt (при создании WkoNtakt) вырос из лёгкого клиента соц сети PIK для старых телефонов и стал самостоятельной соцсетью. Разработчик — WriskNuk Corporation, приложение для Android имеет имя пакета <code>com.wrisknuk.wkontakte</code>. Внутри оставлено только то, чем реально пользуются каждый день, без перегруженного интерфейса и тяжёлых скриптов.</p>
+    </div>
+
+    <div class="box">
+      <h2>Профиль в приложении</h2>
+      <div class="profile-phone-wrap">
+        <!-- Телефон с реальным скриншотом профиля -->
+        <div class="phone" aria-label="Профиль в WNkontakt">
+          <div class="phone-screen">
+            <img src="screen-profile.png" alt="Экран профиля WNkontakt">
+          </div>
+        </div>
+        <div class="hero-text">
+          <p>Внутри профиля — имя, статус, аватар, стена с записями и реакциями. Всё то же самое, что в веб-версии, но в кармане.</p>
+        </div>
+      </div>
     </div>
 
     <div class="box">
